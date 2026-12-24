@@ -204,57 +204,61 @@ export function CartPanel({
                   const title = listingTitle(item);
                   const tone = TONE_STYLES[item.tone];
 
-                  return (
-                    <li
-                      key={item.id}
-                      className="border-border bg-card relative flex gap-3 rounded-2xl border p-2.5"
-                    >
-                      <div
-                        className="bg-background/40 relative grid h-[68px] w-[92px] shrink-0 place-items-center overflow-hidden rounded-xl border border-white/[0.05]"
-                        style={{ backgroundImage: tone.glow }}
+                  if (tone)
+                    return (
+                      <li
+                        key={item.id}
+                        className="border-border bg-card relative flex gap-3 rounded-2xl border p-2.5"
                       >
-                        <img
-                          src={item.image}
-                          alt=""
-                          className="h-[64px] w-[112%] max-w-none scale-[1.1] object-contain"
-                        />
-                      </div>
-                      <div className="min-w-0 flex-1 py-0.5 pr-6">
-                        <p className="text-foreground line-clamp-2 text-[12.5px] leading-[1.35] font-semibold tracking-[-0.01em]">
-                          {item.statTrak ? (
-                            <span className="text-warm">StatTrak™ </span>
-                          ) : null}
-                          {item.weapon.startsWith("★") ? (
-                            <>
-                              <Star
-                                aria-hidden="true"
-                                className="fill-warm text-warm mr-1 inline size-3.5 -translate-y-px"
-                              />
-                              {item.weapon.slice(2)}
-                            </>
-                          ) : (
-                            item.weapon
-                          )}
-                          <span className="text-muted-foreground/50"> | </span>
-                          {item.finish}
-                        </p>
-                        <p className="text-muted-foreground mt-1 truncate text-[11px]">
-                          {listingWearLine(item)}
-                        </p>
-                        <p className="text-foreground mt-1.5 text-sm font-semibold tracking-[-0.02em] tabular-nums">
-                          {formatUsd(item.price)}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => onRemove(item.id)}
-                        aria-label={`Remove ${title} from cart`}
-                        className="focus-ring text-muted-foreground hover:bg-secondary hover:text-foreground absolute top-2 right-2 grid size-7 place-items-center rounded-lg transition"
-                      >
-                        <X className="size-3.5" aria-hidden="true" />
-                      </button>
-                    </li>
-                  );
+                        <div
+                          className="bg-background/40 relative grid h-[68px] w-[92px] shrink-0 place-items-center overflow-hidden rounded-xl border border-white/[0.05]"
+                          style={{ backgroundImage: tone.glow }}
+                        >
+                          <img
+                            src={item.image}
+                            alt=""
+                            className="h-[64px] w-[112%] max-w-none scale-[1.1] object-contain"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1 py-0.5 pr-6">
+                          <p className="text-foreground line-clamp-2 text-[12.5px] leading-[1.35] font-semibold tracking-[-0.01em]">
+                            {item.statTrak ? (
+                              <span className="text-warm">StatTrak™ </span>
+                            ) : null}
+                            {item.weapon.startsWith("★") ? (
+                              <>
+                                <Star
+                                  aria-hidden="true"
+                                  className="fill-warm text-warm mr-1 inline size-3.5 -translate-y-px"
+                                />
+                                {item.weapon.slice(2)}
+                              </>
+                            ) : (
+                              item.weapon
+                            )}
+                            <span className="text-muted-foreground/50">
+                              {" "}
+                              |{" "}
+                            </span>
+                            {item.finish}
+                          </p>
+                          <p className="text-muted-foreground mt-1 truncate text-[11px]">
+                            {listingWearLine(item)}
+                          </p>
+                          <p className="text-foreground mt-1.5 text-sm font-semibold tracking-[-0.02em] tabular-nums">
+                            {formatUsd(item.price)}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => onRemove(item.id)}
+                          aria-label={`Remove ${title} from cart`}
+                          className="focus-ring text-muted-foreground hover:bg-secondary hover:text-foreground absolute top-2 right-2 grid size-7 place-items-center rounded-lg transition"
+                        >
+                          <X className="size-3.5" aria-hidden="true" />
+                        </button>
+                      </li>
+                    );
                 })}
               </ul>
 
