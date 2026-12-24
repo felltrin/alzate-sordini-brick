@@ -1,6 +1,354 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-@theme {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-bright: var(--primary-bright);
+  --color-primary: var(--primary);
+  --color-positive-foreground: var(--positive-foreground);
+  --color-positive: var(--positive);
+  --color-warm: var(--warm);
+  --color-panel: var(--panel);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root,
+.dark {
+  color-scheme: dark;
+
+  --background: #0a0c11;
+  --foreground: #f2f5fa;
+  --card: #151922;
+  --card-foreground: #f2f5fa;
+  --popover: #12161e;
+  --popover-foreground: #f2f5fa;
+  --panel: #10131a;
+
+  --primary: #1d6fe3;
+  --primary-hover: #1a65d2;
+  --primary-bright: #63adff;
+  --primary-foreground: #ffffff;
+
+  --secondary: #1c212c;
+  --secondary-foreground: #f2f5fa;
+  --muted: #1a1f29;
+  --muted-foreground: #8f98aa;
+  --accent: #1e2532;
+  --accent-foreground: #f4f7fb;
+  --destructive: #ff6b6b;
+
+  --positive: #3dd68c;
+  --positive-foreground: #04130c;
+  --warm: #ffad5c;
+
+  --border: rgba(255, 255, 255, 0.07);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: #4d9fff;
+
+  --chart-1: #3b91ff;
+  --chart-2: #3dd68c;
+  --chart-3: #ffad5c;
+  --chart-4: #8f98aa;
+  --chart-5: #1c212c;
+
+  --radius: 0.625rem;
+
+  --sidebar: #10131a;
+  --sidebar-foreground: #f2f5fa;
+  --sidebar-primary: #1d6fe3;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1c212c;
+  --sidebar-accent-foreground: #f2f5fa;
+  --sidebar-border: rgba(255, 255, 255, 0.07);
+  --sidebar-ring: #4d9fff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply bg-background;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image: radial-gradient(
+      960px 460px at 78% -8%,
+      rgba(47, 139, 255, 0.09),
+      transparent 64%
+    );
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    text-rendering: optimizeLegibility;
+  }
+
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background: rgba(47, 139, 255, 0.35);
+    color: #ffffff;
+  }
+
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+}
+
+@layer utilities {
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--primary-bright);
+    outline-offset: 2px;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .thin-scrollbar {
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+    scrollbar-width: thin;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .float-track {
+    background: linear-gradient(
+      90deg,
+      #3dd68c 0%,
+      #b9d955 22%,
+      #ffd166 42%,
+      #ffad5c 68%,
+      #ff6b6b 100%
+    );
+  }
+
+  .range-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .range-input:focus-visible {
+    outline: none;
+  }
+
+  .range-input::-webkit-slider-runnable-track {
+    height: 20px;
+    background: transparent;
+  }
+
+  .range-input::-webkit-slider-thumb {
+    width: 16px;
+    height: 16px;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 3px solid var(--primary-bright);
+    border-radius: 9999px;
+    background: #f5f8fc;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    cursor: grab;
+    pointer-events: auto;
+  }
+
+  .range-input::-webkit-slider-thumb:active {
+    cursor: grabbing;
+  }
+
+  .range-input::-moz-range-track {
+    height: 20px;
+    background: transparent;
+  }
+
+  .range-input::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: 3px solid var(--primary-bright);
+    border-radius: 9999px;
+    background: #f5f8fc;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    cursor: grab;
+    pointer-events: auto;
+  }
+
+  .range-input:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px rgba(99, 173, 255, 0.32);
+  }
+
+  .range-input:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 4px rgba(99, 173, 255, 0.32);
+  }
+
+  .price-input::-webkit-outer-spin-button,
+  .price-input::-webkit-inner-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+  }
+}
+
+.side-panel {
+  color: var(--foreground);
+  background-color: var(--panel);
+  overscroll-behavior: contain;
+}
+
+.side-panel[open] {
+  animation: panel-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.side-panel::backdrop {
+  background: rgba(4, 6, 10, 0.72);
+  backdrop-filter: blur(4px);
+  animation: backdrop-in 0.25s ease-out both;
+}
+
+.card-enter {
+  animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.toast-enter {
+  animation: toast-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card-enter,
+  .side-panel[open],
+  .side-panel::backdrop,
+  .toast-enter {
+    animation: none !important;
+  }
 }
