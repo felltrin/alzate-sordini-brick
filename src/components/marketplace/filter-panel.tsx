@@ -283,15 +283,15 @@ export function FilterPanel({
                 : "Any wear rating"
             }
           >
-            {selectedWears.length ? selectedWears.join(", ") : "Any float"}
+            {/* {selectedWears.length ? selectedWears.join(", ") : "Any float"} */}
           </span>
         </div>
 
-        <div
+        {/* <div
           className="float-track h-2 rounded-full opacity-95"
           role="img"
           aria-label="Float scale from Factory New in green to Battle-Scarred in red"
-        />
+        /> */}
 
         <div className="mt-3.5 grid grid-cols-5 gap-1.5">
           {WEAR_OPTIONS.map((wear) => {
@@ -327,12 +327,12 @@ export function FilterPanel({
         </h3>
 
         <div className="space-y-2">
-          <SpecialToggle
+          {/* <SpecialToggle
             active={statTrakOnly}
             onClick={() => onStatTrakChange(!statTrakOnly)}
             label={<span className="text-warm font-medium">StatTrak™</span>}
             count={STATTRAK_COUNT}
-          />
+          /> */}
           <SpecialToggle
             active={dealOnly}
             onClick={() => onDealOnlyChange(!dealOnly)}

@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CSFloat — CS2 Skin Marketplace",
+  title: "MTGFloat — Magic the Gathering Card Marketplace",
   description:
-    "Browse live CS2 skin listings, compare float values, and spot below-market deals in a dark CSFloat-style marketplace demo.",
+    "Browse live MTG card listings and spot below-market deals in a dark CSFloat-style marketplace demo.",
   generator: "v0.app",
   icons: {
     icon: [{ url: "/csfloat-logo.png", type: "image/png" }],
