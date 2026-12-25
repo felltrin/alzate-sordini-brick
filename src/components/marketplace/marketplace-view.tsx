@@ -37,6 +37,7 @@ type ActiveChip = {
 
 export function MarketplaceView() {
   const [category, setCategory] = useState<Category>("All categories");
+  const [cardType, setCardType] = useState<CardType>("All card types");
   const [query, setQuery] = useState("");
   const [minPrice, setMinPrice] = useState(PRICE_MIN);
   const [maxPrice, setMaxPrice] = useState(PRICE_MAX);
@@ -402,7 +403,7 @@ export function MarketplaceView() {
             aria-label="CS2 skin listings"
             className="min-w-0 flex-1 scroll-mt-24"
           >
-            <CategoryNav active={category} onSelect={setCategory} />
+            <CategoryNav active={cardType} onSelect={setCardType} />
 
             <MarketplaceToolbar
               resultCount={filteredListings.length}
