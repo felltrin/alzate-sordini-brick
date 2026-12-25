@@ -7,12 +7,15 @@ import {
   PRICE_MAX,
   PRICE_MIN,
   SKINS,
+  CARDS,
   findListing,
   formatUsd,
   listingTitle,
   type Category,
   type SkinListing,
   type Wear,
+  type CardType,
+  type ListingCardType,
 } from "~/lib/marketplace-data";
 import { SiteHeader } from "~/components/marketplace/site-header";
 import { CategoryNav } from "~/components/marketplace/category-nav";

@@ -2,14 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
-import { CATEGORIES, type Category } from "~/lib/marketplace-data";
+import { CARD_TYPES, type CardType } from "~/lib/marketplace-data";
 
-type CategoryNavProps = {
-  active: Category;
-  onSelect: (category: Category) => void;
+type CardTypeNavProps = {
+  active: CardType;
+  onSelect: (cardType: CardType) => void;
 };
 
-export function CategoryNav({ active, onSelect }: CategoryNavProps) {
+export function CategoryNav({ active, onSelect }: CardTypeNavProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ left: false, right: false });
 
@@ -61,15 +61,15 @@ export function CategoryNav({ active, onSelect }: CategoryNavProps) {
         aria-label="Marketplace categories"
         className="no-scrollbar border-border bg-panel/80 flex items-center gap-1 overflow-x-auto rounded-2xl border p-1.5"
       >
-        {CATEGORIES.map((category) => {
-          const isActive = active === category;
+        {CARD_TYPES.map((cardType) => {
+          const isActive = active === cardType;
 
           return (
             <button
-              key={category}
+              key={cardType}
               type="button"
               aria-pressed={isActive}
-              onClick={() => onSelect(category)}
+              onClick={() => onSelect(cardType)}
               className={`focus-ring inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl px-3 text-[13px] font-medium whitespace-nowrap transition ${
                 isActive
                   ? "bg-secondary text-foreground shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07),0_6px_16px_-10px_rgba(0,0,0,0.9)]"
@@ -82,8 +82,8 @@ export function CategoryNav({ active, onSelect }: CategoryNavProps) {
                   aria-hidden="true"
                 />
               ) : null}
-              {category}
-              {category !== "All categories" ? (
+              {cardType}
+              {cardType !== "All card types" ? (
                 <ChevronDown
                   aria-hidden="true"
                   className={`size-3.5 ${
