@@ -63,8 +63,6 @@ export function FilterPanel({
   onPriceChange,
   selectedWears,
   onToggleWear,
-  statTrakOnly,
-  onStatTrakChange,
   dealOnly,
   onDealOnlyChange,
   watchlistOnly,
@@ -130,7 +128,7 @@ export function FilterPanel({
       <div className={`px-5 pb-4 ${showHeading ? "pt-4" : "pt-4"}`}>
         <div className="relative">
           <label htmlFor={searchId} className="sr-only">
-            Search skins
+            Search cards
           </label>
           <Search
             aria-hidden="true"
@@ -273,7 +271,7 @@ export function FilterPanel({
       <section aria-label="Wear" className="border-border border-t px-5 py-4">
         <div className="mb-3 flex items-center justify-between gap-2">
           <h3 className="text-muted-foreground text-[11px] font-semibold tracking-[0.16em] uppercase">
-            Wear
+            Condition
           </h3>
           <span
             className="text-muted-foreground/80 max-w-[150px] truncate text-[11px]"
@@ -282,17 +280,8 @@ export function FilterPanel({
                 ? selectedWears.join(", ")
                 : "Any wear rating"
             }
-          >
-            {/* {selectedWears.length ? selectedWears.join(", ") : "Any float"} */}
-          </span>
+          ></span>
         </div>
-
-        {/* <div
-          className="float-track h-2 rounded-full opacity-95"
-          role="img"
-          aria-label="Float scale from Factory New in green to Battle-Scarred in red"
-        /> */}
-
         <div className="mt-3.5 grid grid-cols-5 gap-1.5">
           {WEAR_OPTIONS.map((wear) => {
             const isActive = selectedWears.includes(wear.value);
@@ -327,12 +316,6 @@ export function FilterPanel({
         </h3>
 
         <div className="space-y-2">
-          {/* <SpecialToggle
-            active={statTrakOnly}
-            onClick={() => onStatTrakChange(!statTrakOnly)}
-            label={<span className="text-warm font-medium">StatTrak™</span>}
-            count={STATTRAK_COUNT}
-          /> */}
           <SpecialToggle
             active={dealOnly}
             onClick={() => onDealOnlyChange(!dealOnly)}
