@@ -10,7 +10,6 @@ import {
   findListing,
   formatUsd,
   listingTitle,
-  type Category,
   type Wear,
   type CardType,
   type CardListing,
@@ -34,7 +33,6 @@ type ActiveChip = {
 };
 
 export function MarketplaceView() {
-  const [category, setCategory] = useState<Category>("All categories");
   const [cardType, setCardType] = useState<CardType>("All card types");
   const [query, setQuery] = useState("");
   const [minPrice, setMinPrice] = useState(PRICE_MIN);
@@ -144,7 +142,7 @@ export function MarketplaceView() {
 
     return sorted;
   }, [
-    category,
+    cardType,
     collectionTab,
     query,
     minPrice,
@@ -166,7 +164,7 @@ export function MarketplaceView() {
   );
 
   const activeFilterCount =
-    (category !== "All categories" ? 1 : 0) +
+    (cardType !== "All card types" ? 1 : 0) +
     (collectionTab !== "all" ? 1 : 0) +
     (query.trim() ? 1 : 0) +
     (minPrice !== PRICE_MIN || maxPrice !== PRICE_MAX ? 1 : 0) +
@@ -177,11 +175,11 @@ export function MarketplaceView() {
 
   const activeChips: ActiveChip[] = [];
 
-  if (category !== "All categories") {
+  if (cardType !== "All card types") {
     activeChips.push({
-      key: "category",
-      label: category,
-      onRemove: () => setCategory("All categories"),
+      key: "cardType",
+      label: cardType,
+      onRemove: () => setCardType("All card types"),
     });
   }
 
@@ -251,7 +249,7 @@ export function MarketplaceView() {
   }
 
   const resetFilters = useCallback(() => {
-    setCategory("All categories");
+    setCardType("All card types");
     setCollectionTab("all");
     setQuery("");
     setMinPrice(PRICE_MIN);
