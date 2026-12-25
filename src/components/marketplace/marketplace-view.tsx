@@ -6,16 +6,14 @@ import {
   DEAL_THRESHOLD,
   PRICE_MAX,
   PRICE_MIN,
-  SKINS,
   CARDS,
   findListing,
   formatUsd,
   listingTitle,
   type Category,
-  type SkinListing,
   type Wear,
   type CardType,
-  type ListingCardType,
+  type CardListing,
 } from "~/lib/marketplace-data";
 import { SiteHeader } from "~/components/marketplace/site-header";
 import { CategoryNav } from "~/components/marketplace/category-nav";
@@ -25,9 +23,9 @@ import {
   type CollectionTab,
   type SortKey,
 } from "~/components/marketplace/marketplace-toolbar";
-import { SkinCard } from "~/components/marketplace/skin-card";
 import { SidePanel } from "~/components/marketplace/side-panel";
 import { CartPanel } from "~/components/marketplace/cart-panel";
+import { MTGCardListing } from "./mtg-card";
 
 type ActiveChip = {
   key: string;
@@ -105,21 +103,13 @@ export function MarketplaceView() {
   const filteredListings = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
 
-    const rows = SKINS.filter((item) => {
-      if (category !== "All categories" && item.category !== category)
+    const rows = CARDS.filter((item) => {
+      if (cardType !== "All card types" && item.cardType !== cardType)
         return false;
-      if (collectionTab === "sticker" && !item.stickers?.length) return false;
       if (collectionTab === "unique" && !item.unique) return false;
 
       if (normalizedQuery) {
-        const haystack = [
-          item.weapon,
-          item.finish,
-          item.phase ?? "",
-          item.wear,
-          item.category,
-          item.stickers?.join(" ") ?? "",
-        ]
+        const haystack = [item.set, item.name, item.condition, item.cardType]
           .join(" ")
           .toLowerCase();
 
@@ -127,9 +117,6 @@ export function MarketplaceView() {
       }
 
       if (item.price < minPrice || item.price > maxPrice) return false;
-      if (selectedWears.length > 0 && !selectedWears.includes(item.wear))
-        return false;
-      if (statTrakOnly && !item.statTrak) return false;
       if (dealOnly && item.dealPercent < DEAL_THRESHOLD) return false;
       if (watchlistOnly && !favorites.has(item.id)) return false;
 
@@ -147,9 +134,6 @@ export function MarketplaceView() {
         break;
       case "price-desc":
         sorted.sort((a, b) => b.price - a.price);
-        break;
-      case "float-asc":
-        sorted.sort((a, b) => a.float - b.float);
         break;
       case "newest":
         sorted.sort((a, b) => a.listedMinutesAgo - b.listedMinutesAgo);
@@ -177,7 +161,7 @@ export function MarketplaceView() {
     () =>
       cartIds
         .map((id) => findListing(id))
-        .filter((item): item is SkinListing => Boolean(item)),
+        .filter((item): item is CardListing => Boolean(item)),
     [cartIds],
   );
 
@@ -407,7 +391,7 @@ export function MarketplaceView() {
 
             <MarketplaceToolbar
               resultCount={filteredListings.length}
-              totalCount={SKINS.length}
+              totalCount={CARDS.length}
               sort={sort}
               onSortChange={setSort}
               collectionTab={collectionTab}
@@ -451,13 +435,13 @@ export function MarketplaceView() {
             {filteredListings.length > 0 ? (
               <>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4">
-                  {filteredListings.map((item, index) => (
-                    <SkinCard
-                      key={item.id}
-                      item={item}
+                  {filteredListings.map((card, index) => (
+                    <MTGCardListing
+                      key={card.id}
+                      card={card}
                       index={index}
-                      isFavorite={favorites.has(item.id)}
-                      inCart={cartIds.includes(item.id)}
+                      isFavorite={favorites.has(card.id)}
+                      inCart={cartIds.includes(card.id)}
                       onToggleFavorite={handleToggleFavorite}
                       onAddToCart={handleAddToCart}
                       onBuyNow={handleBuyNow}

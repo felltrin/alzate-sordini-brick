@@ -1,21 +1,15 @@
-import {
-  ArrowDownRight,
-  Check,
-  ShoppingCart,
-  Star,
-  Sticker,
-} from "lucide-react";
+import { ArrowDownRight, Check, ShoppingCart, Star } from "lucide-react";
 import {
   formatUsd,
   listingMarketPrice,
   listingTitle,
   listingWearLine,
-  type SkinListing,
+  type CardListing,
 } from "~/lib/marketplace-data";
 import { TONE_STYLES } from "~/components/marketplace/tone-styles";
 
-type SkinCardProps = {
-  item: SkinListing;
+type MTGCardProps = {
+  card: CardListing;
   index: number;
   isFavorite: boolean;
   inCart: boolean;
@@ -24,20 +18,19 @@ type SkinCardProps = {
   onBuyNow: (id: string) => void;
 };
 
-export function SkinCard({
-  item,
+export function MTGCardListing({
+  card,
   index,
   isFavorite,
   inCart,
   onToggleFavorite,
   onAddToCart,
   onBuyNow,
-}: SkinCardProps) {
-  const tone = TONE_STYLES[item.tone];
-  const title = listingTitle(item);
-  const wearLine = listingWearLine(item);
-  const stickerCount = item.stickers?.length ?? 0;
-  const paintSeed = Math.min(100, Math.max(0, item.float * 100));
+}: MTGCardProps) {
+  const tone = TONE_STYLES[card.tone];
+  const title = listingTitle(card);
+  const wearLine = listingWearLine(card);
+  const paintSeed = card.collectorNumber;
 
   if (tone)
     return (
@@ -49,29 +42,8 @@ export function SkinCard({
           className="relative flex h-[168px] shrink-0 items-center justify-center overflow-hidden"
           style={{ backgroundImage: tone.glow }}
         >
-          {item.specialLabel ? (
-            <span
-              className="absolute top-3 left-3 z-10 inline-flex h-6 items-center rounded-md border border-white/10 bg-black/40 px-2 text-[11px] font-semibold tabular-nums backdrop-blur-md"
-              style={{ color: tone.accent }}
-            >
-              {item.specialLabel}
-            </span>
-          ) : stickerCount > 0 ? (
-            <span
-              className="text-foreground/85 absolute top-3 left-3 z-10 inline-flex h-6 items-center gap-1 rounded-md border border-white/10 bg-black/40 px-2 text-[11px] font-semibold backdrop-blur-md"
-              title={`${stickerCount} ${stickerCount === 1 ? "sticker" : "stickers"} applied`}
-            >
-              <Sticker
-                className="text-primary-bright size-3"
-                aria-hidden="true"
-              />
-              {stickerCount}
-              <span className="sr-only"> stickers applied</span>
-            </span>
-          ) : null}
-
           <img
-            src={item.image}
+            src={card.image}
             alt={`${title}, ${wearLine}`}
             loading={index < 4 ? "eager" : "lazy"}
             decoding="async"
@@ -81,7 +53,7 @@ export function SkinCard({
 
           <button
             type="button"
-            onClick={() => onToggleFavorite(item.id)}
+            onClick={() => onToggleFavorite(card.id)}
             aria-pressed={isFavorite}
             aria-label={
               isFavorite
@@ -100,12 +72,12 @@ export function SkinCard({
             <span
               aria-hidden="true"
               className={`size-1.5 rounded-full ${
-                item.online
+                card.online
                   ? "bg-positive shadow-[0_0_8px_rgba(61,214,140,0.9)]"
                   : "bg-muted-foreground"
               }`}
             />
-            {item.online ? "Online" : "Offline"}
+            {card.online ? "Online" : "Offline"}
           </span>
 
           <div
@@ -118,22 +90,9 @@ export function SkinCard({
         <div className="flex flex-1 flex-col p-3.5">
           <div className="min-h-[54px]">
             <h3 className="text-foreground line-clamp-2 text-[13.5px] leading-[1.35] font-semibold tracking-[-0.01em]">
-              {item.statTrak ? (
-                <span className="text-warm">StatTrak™ </span>
-              ) : null}
-              {item.weapon.startsWith("★") ? (
-                <>
-                  <Star
-                    aria-hidden="true"
-                    className="fill-warm text-warm mr-1 inline size-3.5 -translate-y-px"
-                  />
-                  {item.weapon.slice(2)}
-                </>
-              ) : (
-                item.weapon
-              )}
+              {card.name}
               <span className="text-muted-foreground/50"> | </span>
-              {item.finish}
+              {card.set}
             </h3>
             <p className="text-muted-foreground mt-1 truncate text-[11.5px] leading-none">
               {wearLine}
@@ -142,21 +101,22 @@ export function SkinCard({
 
           <div className="mt-2.5 flex items-center justify-between gap-2">
             <span className="text-foreground text-[19px] leading-none font-semibold tracking-[-0.03em] tabular-nums">
-              {formatUsd(item.price)}
+              {formatUsd(card.price)}
             </span>
             <span
               className="bg-positive/10 text-positive inline-flex shrink-0 items-center gap-0.5 rounded-md px-1.5 py-1 text-[11px] leading-none font-semibold"
-              title={`${item.dealPercent.toFixed(1)}% below the estimated market price of ${formatUsd(
-                listingMarketPrice(item),
+              title={`${card.dealPercent.toFixed(1)}% below the estimated market price of ${formatUsd(
+                listingMarketPrice(card),
               )}`}
             >
               <ArrowDownRight className="size-3" aria-hidden="true" />
-              {item.dealPercent.toFixed(1)}%
+              {card.dealPercent.toFixed(1)}%
               <span className="sr-only"> below market</span>
             </span>
           </div>
 
           <div className="mt-3">
+            {/* This is the wear line in the card listing card */}
             <div className="float-track relative h-1.5 w-full rounded-full">
               <span
                 aria-hidden="true"
@@ -165,9 +125,8 @@ export function SkinCard({
               />
             </div>
             <div className="text-muted-foreground mt-1.5 flex items-center justify-between gap-2 font-mono text-[10.5px] leading-none">
-              <span className="truncate">{item.float.toFixed(12)}</span>
               <span className="text-muted-foreground/80 shrink-0">
-                #{item.paintSeed}
+                #{card.collectorNumber}
               </span>
             </div>
           </div>
@@ -175,14 +134,14 @@ export function SkinCard({
           <div className="mt-3.5 flex items-center gap-2">
             <button
               type="button"
-              onClick={() => onBuyNow(item.id)}
+              onClick={() => onBuyNow(card.id)}
               className="focus-ring bg-primary text-primary-foreground hover:bg-primary-hover h-9 flex-1 rounded-xl px-3 text-[12.5px] font-semibold shadow-[0_10px_24px_-14px_rgba(47,139,255,0.95)] transition active:scale-[0.99] motion-reduce:transform-none"
             >
               Buy now
             </button>
             <button
               type="button"
-              onClick={() => onAddToCart(item.id)}
+              onClick={() => onAddToCart(card.id)}
               aria-label={
                 inCart ? `${title} is in your cart` : `Add ${title} to cart`
               }

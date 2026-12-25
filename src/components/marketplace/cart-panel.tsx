@@ -13,6 +13,7 @@ import {
   formatUsd,
   listingTitle,
   listingWearLine,
+  type CardListing,
   type SkinListing,
 } from "~/lib/marketplace-data";
 import { TONE_STYLES } from "~/components/marketplace/tone-styles";
@@ -21,7 +22,7 @@ import { SidePanel } from "~/components/marketplace/side-panel";
 type CartPanelProps = {
   open: boolean;
   onClose: () => void;
-  items: SkinListing[];
+  items: CardListing[];
   onRemove: (id: string) => void;
   onClear: () => void;
 };
@@ -222,10 +223,10 @@ export function CartPanel({
                         </div>
                         <div className="min-w-0 flex-1 py-0.5 pr-6">
                           <p className="text-foreground line-clamp-2 text-[12.5px] leading-[1.35] font-semibold tracking-[-0.01em]">
-                            {item.statTrak ? (
+                            {/* {item.statTrak ? (
                               <span className="text-warm">StatTrak™ </span>
-                            ) : null}
-                            {item.weapon.startsWith("★") ? (
+                            ) : null} */}
+                            {/* {item.weapon.startsWith("★") ? (
                               <>
                                 <Star
                                   aria-hidden="true"
@@ -233,14 +234,13 @@ export function CartPanel({
                                 />
                                 {item.weapon.slice(2)}
                               </>
-                            ) : (
-                              item.weapon
-                            )}
+                            ) : ( */}
+                            {item.name}
                             <span className="text-muted-foreground/50">
                               {" "}
                               |{" "}
                             </span>
-                            {item.finish}
+                            {item.set}
                           </p>
                           <p className="text-muted-foreground mt-1 truncate text-[11px]">
                             {listingWearLine(item)}
