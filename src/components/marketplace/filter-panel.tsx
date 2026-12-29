@@ -9,12 +9,15 @@ import {
   X,
 } from "lucide-react";
 import {
+  CARDS,
+  CONDITION_OPTIONS,
   DEAL_THRESHOLD,
   PRICE_MAX,
   PRICE_MIN,
   SKINS,
   WEAR_OPTIONS,
   formatUsd,
+  type Condition,
   type Wear,
 } from "~/lib/marketplace-data";
 
@@ -27,7 +30,9 @@ type FilterPanelProps = {
   maxPrice: number;
   onPriceChange: (min: number, max: number) => void;
   selectedWears: Wear[];
+  selectedConditions: Condition[];
   onToggleWear: (wear: Wear) => void;
+  onToggleCondition: (condition: Condition) => void;
   statTrakOnly: boolean;
   onStatTrakChange: (value: boolean) => void;
   dealOnly: boolean;
@@ -46,8 +51,7 @@ const PRICE_PRESETS = [
   { label: "$1K+", min: 1000, max: PRICE_MAX },
 ] as const;
 
-const STATTRAK_COUNT = SKINS.filter((item) => item.statTrak).length;
-const DEAL_COUNT = SKINS.filter(
+const DEAL_COUNT = CARDS.filter(
   (item) => item.dealPercent >= DEAL_THRESHOLD,
 ).length;
 
@@ -62,7 +66,9 @@ export function FilterPanel({
   maxPrice,
   onPriceChange,
   selectedWears,
+  selectedConditions,
   onToggleWear,
+  onToggleCondition,
   dealOnly,
   onDealOnlyChange,
   watchlistOnly,
@@ -271,7 +277,7 @@ export function FilterPanel({
       <section aria-label="Wear" className="border-border border-t px-5 py-4">
         <div className="mb-3 flex items-center justify-between gap-2">
           <h3 className="text-muted-foreground text-[11px] font-semibold tracking-[0.16em] uppercase">
-            Condition
+            Wear
           </h3>
           <span
             className="text-muted-foreground/80 max-w-[150px] truncate text-[11px]"

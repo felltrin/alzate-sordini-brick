@@ -13,6 +13,7 @@ import {
   type Wear,
   type CardType,
   type CardListing,
+  type Condition,
 } from "~/lib/marketplace-data";
 import { SiteHeader } from "~/components/marketplace/site-header";
 import { CategoryNav } from "~/components/marketplace/category-nav";
@@ -38,6 +39,7 @@ export function MarketplaceView() {
   const [minPrice, setMinPrice] = useState(PRICE_MIN);
   const [maxPrice, setMaxPrice] = useState(PRICE_MAX);
   const [selectedWears, setSelectedWears] = useState<Wear[]>([]);
+  const [selectedConditions, setSelectedConditions] = useState<Condition[]>([]);
   const [statTrakOnly, setStatTrakOnly] = useState(false);
   const [dealOnly, setDealOnly] = useState(false);
   const [watchlistOnly, setWatchlistOnly] = useState(false);
@@ -148,6 +150,7 @@ export function MarketplaceView() {
     minPrice,
     maxPrice,
     selectedWears,
+    selectedConditions,
     statTrakOnly,
     dealOnly,
     watchlistOnly,
@@ -169,6 +172,7 @@ export function MarketplaceView() {
     (query.trim() ? 1 : 0) +
     (minPrice !== PRICE_MIN || maxPrice !== PRICE_MAX ? 1 : 0) +
     (selectedWears.length > 0 ? 1 : 0) +
+    (selectedConditions.length > 0 ? 1 : 0) +
     (statTrakOnly ? 1 : 0) +
     (dealOnly ? 1 : 0) +
     (watchlistOnly ? 1 : 0);
@@ -224,6 +228,17 @@ export function MarketplaceView() {
     });
   }
 
+  for (const condition of selectedConditions) {
+    activeChips.push({
+      key: `condition-${condition}`,
+      label: condition,
+      onRemove: () =>
+        setSelectedConditions((current) =>
+          current.filter((value) => value !== condition),
+        ),
+    });
+  }
+
   if (statTrakOnly) {
     activeChips.push({
       key: "stattrak",
@@ -255,6 +270,7 @@ export function MarketplaceView() {
     setMinPrice(PRICE_MIN);
     setMaxPrice(PRICE_MAX);
     setSelectedWears([]);
+    setSelectedConditions([]);
     setStatTrakOnly(false);
     setDealOnly(false);
     setWatchlistOnly(false);
@@ -265,6 +281,14 @@ export function MarketplaceView() {
       current.includes(wear)
         ? current.filter((value) => value !== wear)
         : [...current, wear],
+    );
+  }
+
+  function handleToggleCondition(condition: Condition) {
+    setSelectedConditions((current) =>
+      current.includes(condition)
+        ? current.filter((value) => value !== condition)
+        : [...current, condition],
     );
   }
 
@@ -347,7 +371,9 @@ export function MarketplaceView() {
       setMaxPrice(nextMax);
     },
     selectedWears,
+    selectedConditions,
     onToggleWear: handleToggleWear,
+    onToggleCondition: handleToggleCondition,
     statTrakOnly,
     onStatTrakChange: setStatTrakOnly,
     dealOnly,
@@ -382,7 +408,7 @@ export function MarketplaceView() {
 
           <section
             id="marketplace"
-            aria-label="CS2 skin listings"
+            aria-label="MTG card listings"
             className="min-w-0 flex-1 scroll-mt-24"
           >
             <CategoryNav active={cardType} onSelect={setCardType} />
@@ -573,7 +599,7 @@ function EmptyState({ onReset }: { onReset: () => void }) {
         <SearchX className="size-6" aria-hidden="true" />
       </span>
       <h2 className="text-foreground mt-4 text-lg font-semibold tracking-[-0.02em]">
-        No skins in sight
+        No cards in sight
       </h2>
       <p className="text-muted-foreground mt-1.5 max-w-sm text-sm leading-6">
         Nothing matches these filters right now. Try a wider price range or

@@ -18,3 +18,4 @@ This is a CSFloat clone but instead of CS2 skins, it's for Magic the Gathering c
 - https://www.tcgplayer.com/
 - https://gatherer.wizards.com/
 - https://archidekt.com/
+- https://polar.sh/
