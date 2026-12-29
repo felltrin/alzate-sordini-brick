@@ -14,11 +14,8 @@ import {
   DEAL_THRESHOLD,
   PRICE_MAX,
   PRICE_MIN,
-  SKINS,
-  WEAR_OPTIONS,
   formatUsd,
   type Condition,
-  type Wear,
 } from "~/lib/marketplace-data";
 
 type FilterPanelProps = {
@@ -29,9 +26,7 @@ type FilterPanelProps = {
   minPrice: number;
   maxPrice: number;
   onPriceChange: (min: number, max: number) => void;
-  selectedWears: Wear[];
   selectedConditions: Condition[];
-  onToggleWear: (wear: Wear) => void;
   onToggleCondition: (condition: Condition) => void;
   statTrakOnly: boolean;
   onStatTrakChange: (value: boolean) => void;
@@ -65,9 +60,7 @@ export function FilterPanel({
   minPrice,
   maxPrice,
   onPriceChange,
-  selectedWears,
   selectedConditions,
-  onToggleWear,
   onToggleCondition,
   dealOnly,
   onDealOnlyChange,
@@ -277,36 +270,36 @@ export function FilterPanel({
       <section aria-label="Wear" className="border-border border-t px-5 py-4">
         <div className="mb-3 flex items-center justify-between gap-2">
           <h3 className="text-muted-foreground text-[11px] font-semibold tracking-[0.16em] uppercase">
-            Wear
+            Condition
           </h3>
           <span
             className="text-muted-foreground/80 max-w-[150px] truncate text-[11px]"
             title={
-              selectedWears.length
-                ? selectedWears.join(", ")
+              selectedConditions.length
+                ? selectedConditions.join(", ")
                 : "Any wear rating"
             }
           ></span>
         </div>
         <div className="mt-3.5 grid grid-cols-5 gap-1.5">
-          {WEAR_OPTIONS.map((wear) => {
-            const isActive = selectedWears.includes(wear.value);
+          {CONDITION_OPTIONS.map((condition) => {
+            const isActive = selectedConditions.includes(condition.value);
 
             return (
               <button
-                key={wear.value}
+                key={condition.value}
                 type="button"
                 aria-pressed={isActive}
-                aria-label={`${wear.value}, float ${wear.min.toFixed(2)} to ${wear.max.toFixed(2)}`}
-                title={`${wear.value} · ${wear.min.toFixed(2)}–${wear.max.toFixed(2)}`}
-                onClick={() => onToggleWear(wear.value)}
+                aria-label={`${condition.value}`}
+                title={`${condition.value}`}
+                onClick={() => onToggleCondition(condition.value)}
                 className={`focus-ring h-9 rounded-xl border text-xs font-semibold transition ${
                   isActive
                     ? "border-primary/60 bg-primary/15 text-primary-bright shadow-[inset_0_0_0_1px_rgba(99,173,255,0.12)]"
                     : "text-muted-foreground hover:text-foreground border-white/[0.07] bg-white/[0.02] hover:border-white/15"
                 }`}
               >
-                {wear.abbr}
+                {condition.abbr}
               </button>
             );
           })}

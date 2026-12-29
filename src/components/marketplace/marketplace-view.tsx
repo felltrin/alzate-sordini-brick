@@ -10,7 +10,6 @@ import {
   findListing,
   formatUsd,
   listingTitle,
-  type Wear,
   type CardType,
   type CardListing,
   type Condition,
@@ -38,7 +37,6 @@ export function MarketplaceView() {
   const [query, setQuery] = useState("");
   const [minPrice, setMinPrice] = useState(PRICE_MIN);
   const [maxPrice, setMaxPrice] = useState(PRICE_MAX);
-  const [selectedWears, setSelectedWears] = useState<Wear[]>([]);
   const [selectedConditions, setSelectedConditions] = useState<Condition[]>([]);
   const [statTrakOnly, setStatTrakOnly] = useState(false);
   const [dealOnly, setDealOnly] = useState(false);
@@ -117,6 +115,11 @@ export function MarketplaceView() {
       }
 
       if (item.price < minPrice || item.price > maxPrice) return false;
+      if (
+        selectedConditions.length > 0 &&
+        !selectedConditions.includes(item.condition)
+      )
+        return false;
       if (dealOnly && item.dealPercent < DEAL_THRESHOLD) return false;
       if (watchlistOnly && !favorites.has(item.id)) return false;
 
@@ -149,7 +152,6 @@ export function MarketplaceView() {
     query,
     minPrice,
     maxPrice,
-    selectedWears,
     selectedConditions,
     statTrakOnly,
     dealOnly,
@@ -171,7 +173,6 @@ export function MarketplaceView() {
     (collectionTab !== "all" ? 1 : 0) +
     (query.trim() ? 1 : 0) +
     (minPrice !== PRICE_MIN || maxPrice !== PRICE_MAX ? 1 : 0) +
-    (selectedWears.length > 0 ? 1 : 0) +
     (selectedConditions.length > 0 ? 1 : 0) +
     (statTrakOnly ? 1 : 0) +
     (dealOnly ? 1 : 0) +
@@ -217,17 +218,6 @@ export function MarketplaceView() {
     });
   }
 
-  for (const wear of selectedWears) {
-    activeChips.push({
-      key: `wear-${wear}`,
-      label: wear,
-      onRemove: () =>
-        setSelectedWears((current) =>
-          current.filter((value) => value !== wear),
-        ),
-    });
-  }
-
   for (const condition of selectedConditions) {
     activeChips.push({
       key: `condition-${condition}`,
@@ -269,20 +259,11 @@ export function MarketplaceView() {
     setQuery("");
     setMinPrice(PRICE_MIN);
     setMaxPrice(PRICE_MAX);
-    setSelectedWears([]);
     setSelectedConditions([]);
     setStatTrakOnly(false);
     setDealOnly(false);
     setWatchlistOnly(false);
   }, []);
-
-  function handleToggleWear(wear: Wear) {
-    setSelectedWears((current) =>
-      current.includes(wear)
-        ? current.filter((value) => value !== wear)
-        : [...current, wear],
-    );
-  }
 
   function handleToggleCondition(condition: Condition) {
     setSelectedConditions((current) =>
@@ -370,9 +351,7 @@ export function MarketplaceView() {
       setMinPrice(nextMin);
       setMaxPrice(nextMax);
     },
-    selectedWears,
     selectedConditions,
-    onToggleWear: handleToggleWear,
     onToggleCondition: handleToggleCondition,
     statTrakOnly,
     onStatTrakChange: setStatTrakOnly,
