@@ -81,30 +81,30 @@ export function AssistantChat() {
     fabRef.current?.focus();
   }
 
-  function submitMessage(text: string) {
+  async function submitMessage(text: string) {
     const trimmed = text.trim();
     if (!trimmed || !canSend) return;
 
     if (error) clearError();
-    sendMessage({ text: trimmed });
+    await sendMessage({ text: trimmed });
     setInput("");
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    submitMessage(input);
+    await submitMessage(input);
   }
 
-  function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+  async function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
     if (event.key !== "Enter" || event.shiftKey) return;
     if (event.nativeEvent.isComposing || event.keyCode === 229) return;
 
     event.preventDefault();
-    submitMessage(input);
+    await submitMessage(input);
   }
 
-  function startNewChat() {
-    if (isBusy) stop();
+  async function startNewChat() {
+    if (isBusy) await stop();
     if (error) clearError();
     setMessages([]);
     setInput("");
