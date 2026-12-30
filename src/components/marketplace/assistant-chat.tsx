@@ -291,7 +291,7 @@ export function AssistantChat() {
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Ask about skins, prices, float…"
+                placeholder="Ask about cards, prices, condition…"
                 autoComplete="off"
                 className="text-foreground placeholder:text-muted-foreground max-h-24 min-h-9 flex-1 resize-none bg-transparent py-1.5 text-[13px] leading-6 outline-none"
               />
