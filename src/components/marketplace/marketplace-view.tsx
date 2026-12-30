@@ -25,6 +25,7 @@ import {
 import { SidePanel } from "~/components/marketplace/side-panel";
 import { CartPanel } from "~/components/marketplace/cart-panel";
 import { MTGCardListing } from "./mtg-card";
+import { AssistantChat } from "./assistant-chat";
 
 type ActiveChip = {
   key: string;
@@ -548,6 +549,8 @@ export function MarketplaceView() {
         }
         onClear={() => setCartIds([])}
       />
+
+      <AssistantChat />
 
       {toast ? (
         <div className="pointer-events-none fixed inset-x-0 bottom-6 z-[70] flex justify-center px-4">
