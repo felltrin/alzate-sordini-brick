@@ -467,10 +467,7 @@ export function MarketplaceView() {
 
       <footer className="mx-auto w-full max-w-[1640px] px-4 pb-8 sm:px-6 lg:px-8">
         <div className="border-border text-muted-foreground flex flex-col gap-2 border-t pt-5 text-xs leading-5 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © 2026 CSFloat Clone — a demo interface. Not affiliated with Valve
-            Corp.
-          </p>
+          <p>© 2026 MTGFloat — a demo interface.</p>
           <p className="inline-flex items-center gap-1.5">
             <ShieldCheck
               className="text-positive size-3.5"

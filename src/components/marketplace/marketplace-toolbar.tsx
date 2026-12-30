@@ -33,7 +33,6 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: "best-deals", label: "Best deals" },
   { value: "price-asc", label: "Price: low to high" },
   { value: "price-desc", label: "Price: high to low" },
-  { value: "float-asc", label: "Float: low to high" },
   { value: "newest", label: "Newest listed" },
 ];
 

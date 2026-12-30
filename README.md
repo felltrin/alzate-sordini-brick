@@ -1,6 +1,6 @@
 # Alzate Sordini Brick
 
-This is a CSFloat clone but instead of CS2 skins, it's for Magic the Gathering cards
+This is a marketplace for Magic the Gathering cards
 
 ## TODO
 
@@ -11,6 +11,7 @@ This is a CSFloat clone but instead of CS2 skins, it's for Magic the Gathering c
 - [ ] Set up database and data model
 - [ ] Add auth
 - [ ] Add listing creation
+- [ ] Add billing
 
 ## Resources
 
