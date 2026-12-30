@@ -135,6 +135,7 @@ export type CardListing = {
   collectorNumber: number;
   specialLabel?: string;
   unique?: boolean;
+  foil?: boolean;
 };
 
 export const PRICE_MIN = 0.01;

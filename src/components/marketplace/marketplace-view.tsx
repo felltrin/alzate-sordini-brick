@@ -104,7 +104,7 @@ export function MarketplaceView() {
     const rows = CARDS.filter((item) => {
       if (cardType !== "All card types" && item.cardType !== cardType)
         return false;
-      if (collectionTab === "unique" && !item.unique) return false;
+      if (collectionTab === "foil" && !item.foil) return false;
 
       if (normalizedQuery) {
         const haystack = [item.set, item.name, item.condition, item.cardType]
@@ -191,7 +191,7 @@ export function MarketplaceView() {
   if (collectionTab !== "all") {
     activeChips.push({
       key: "collection",
-      label: collectionTab === "sticker" ? "Sticker combos" : "Unique items",
+      label: collectionTab === "foil" ? "Foil cards" : "All cards",
       onRemove: () => setCollectionTab("all"),
     });
   }
